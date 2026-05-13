@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+dist/
+*.tsbuildinfo
+# wrangler types output — regenerated locally via `pnpm types`
+worker-configuration.d.ts
+.DS_Store

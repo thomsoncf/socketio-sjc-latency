@@ -1,0 +1,21 @@
+{
+	"name": "socketio-sjc-latency",
+	"private": true,
+	"description": "Cloudflare Container + Worker socket.io latency tester. Measures ping->ack RTT from a local Node client over a persistent WebSocket.",
+	"scripts": {
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev",
+		"tail": "wrangler tail",
+		"types": "wrangler types",
+		"latency": "node client/latency.js"
+	},
+	"dependencies": {
+		"@cloudflare/containers": "^0.2.0",
+		"socket.io-client": "^4.8.1"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^4.20260426.1",
+		"typescript": "^5.6.3",
+		"wrangler": "^4.86.0"
+	}
+}

@@ -1,0 +1,34 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "socketio-sjc-latency",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-05-13",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": {
+		"enabled": true
+	},
+	// Deploys to <name>.<your-account-subdomain>.workers.dev.
+	"workers_dev": true,
+	"containers": [
+		{
+			"class_name": "SocketContainer",
+			"image": "./docker/Dockerfile",
+			"instance_type": "dev",
+			"max_instances": 1
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "SOCKET_CONTAINER",
+				"class_name": "SocketContainer"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["SocketContainer"]
+		}
+	]
+}
